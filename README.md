@@ -2,7 +2,7 @@
 
 **Teach an agent a method once. See whether another agent uses it when the same decision comes up.** Instinct stores the cue, the move, the evidence and the reason to change course in Helix DB.
 
-[![Instinct by Koščák Labs. Give your AI a better first move.](docs/assets/share.jpg)](https://koscak.ai/instinct/)
+[![Instinct by Koščák Labs. Give your AI a better instinct.](docs/assets/share.jpg)](https://koscak.ai/instinct/)
 
 [Make a lesson for your next agent](https://koscak.ai/instinct/#studio) · [Play the three-round test](https://koscak.ai/instinct/test/) · [Inspect the actual print sheets](https://koscak.ai/instinct/replay/#proof) · [Download the skill](https://github.com/koscak-labs/instinct/releases/latest/download/instinct-skill.zip) · [Build with Helix DB](CONTRIBUTING.md)
 

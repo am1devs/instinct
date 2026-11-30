@@ -33,8 +33,8 @@ jobs:
           unzip -q dist/instinct-skill.zip -d "$RUNNER_TEMP/skill-install"
           diff -r dist/skill-package/instinct "$RUNNER_TEMP/skill-install/instinct"
           cp target/x86_64-unknown-linux-gnu/release/instinct dist/instinct/
-          cp docs/replay/index.html dist/try-instinct.html
-          cp docs/test/index.html dist/instinct-test.html
+          node tools/offline-preview.mjs docs/replay/index.html dist/try-instinct.html
+          node tools/offline-preview.mjs docs/test/index.html dist/instinct-test.html
           cp docs/test/agent-handoff.mp4 dist/agent-handoff.mp4
           cp -r docs src runtime tools examples skills tests Cargo.toml Cargo.lock README.md RELEASE.md CONTRIBUTING.md LICENSE NOTICE dist/instinct/
           cp -r bench/. dist/instinct/bench/
