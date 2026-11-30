@@ -1,4 +1,8 @@
-# Instinct 0.1.0
+# Instinct 0.1.1
+
+[Play The Instinct Test](https://koscak-labs.github.io/instinct/test/). Predict which runs finished three jobs, inspect the evidence, and send a spoiler-free invite. The downloadable `instinct-test.html` plays offline. The captioned [18-second video](https://koscak-labs.github.io/instinct/test/agent-handoff.mp4) shows the actual workshop sheets. After a comparison on your own task, you can choose to report your verdict and how the agent received its lesson.
+
+The prompt hook now honors an explicit project name across checkouts. For example, use `instinct prompt --project lantern-studio` if another agent banked its method under that name. The default hook still uses the event directory.
 
 Download **instinct-skill.zip** for the portable skill. Extract its `instinct/` folder into your project’s `.agents/skills/` for Codex or `.claude/skills/` for Claude Code, then start a fresh chat. The ZIP includes the skill, the architecture guide and the Apache license. Add the Linux executable for automatic retrieval across trusted tools. [Read how the bank and Helix work](skills/instinct/references/architecture.md)
 

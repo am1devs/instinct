@@ -3,6 +3,9 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta property="og:image" content="https://koscak-labs.github.io/instinct/test/card.png" />
+    <meta property="og:image:alt" content="The Instinct Test. Which AI finished the job?" />
     <meta name="theme-color" content="#f4f4fb" />
     <title>Instinct — help your AI learn from corrections across chats</title>
     <meta
@@ -483,7 +486,7 @@
       <main>
         <p class="intro">
           Your agent can learn what worked in one task and use it in the next.
-          Pick a frustration you recognize.
+          <a href="https://koscak-labs.github.io/instinct/test/">Play The Instinct Test</a> or pick a frustration below.
         </p>
         <nav class="chooser" aria-label="Choose an agent frustration">
           <a href="#repeat" aria-current="true">I already explained this</a>
@@ -1072,13 +1075,19 @@
         byId("starter-manual").hidden = true;
       }
       byId("start-mode").onchange = setStarter;
-      byId("start").onclick = () => {
-        setStarter();
-        byId("starter-manual").hidden = true;
-        byId("starter-status").textContent = "";
-        byId("starter").showModal();
-        byId("copy-starter").focus();
-      };
+      function syncStarter() {
+        const dialog = byId("starter");
+        if (location.hash === "#start" && !dialog.open) {
+          setStarter();
+          dialog.showModal();
+          byId("copy-starter").focus();
+        } else if (location.hash !== "#start" && dialog.open) {
+          dialog.close();
+        }
+      }
+      byId("start").onclick = () => { location.hash = "start"; };
+      window.addEventListener("hashchange", syncStarter);
+      syncStarter();
       byId("copy-starter").onclick = () =>
         copyText(
           byId("starter-prompt").innerText,
@@ -1087,7 +1096,10 @@
           "Copied. Paste it into the chat you chose.",
         );
       byId("close-starter").onclick = () => byId("starter").close();
-      byId("starter").addEventListener("close", () => byId("start").focus());
+      byId("starter").addEventListener("close", () => {
+        if (location.hash === "#start") history.replaceState(null, "", location.pathname + location.search);
+        byId("start").focus();
+      });
       form.onsubmit = async (event) => {
         event.preventDefault();
         if (validCard())

@@ -2,7 +2,9 @@
 
 **Teach an agent a method once. See whether another agent uses it when the same decision comes up.** Instinct stores the cue, the move, the evidence and the reason to change course in Helix DB.
 
-[Try the live demo](https://koscak-labs.github.io/instinct/) · [Download the skill](https://github.com/koscak-labs/instinct/releases/latest/download/instinct-skill.zip) · [Write your first Helix DB program](CONTRIBUTING.md)
+[![Play The Instinct Test. Which AI finished the job?](docs/test/card.png)](https://koscak-labs.github.io/instinct/test/)
+
+[Play the three-round test](https://koscak-labs.github.io/instinct/test/) · [Watch the 18-second handoff](https://koscak-labs.github.io/instinct/test/agent-handoff.mp4) · [Try your own task](https://koscak-labs.github.io/instinct/#challenge) · [Download the skill](https://github.com/koscak-labs/instinct/releases/latest/download/instinct-skill.zip) · [Write your first Helix DB program](CONTRIBUTING.md)
 
 **Why do I have to explain this again?** Tess spent one chat getting a client update right. A long recap left the client wondering what to do. One line worked: “You: choose a photo / Me: finish the poster.” When she asks a different assistant for her next update, Instinct can give it the method behind that correction. Today’s actions can be entirely different.
 
