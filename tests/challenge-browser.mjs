@@ -35,9 +35,17 @@ function exerciseChallenge() {
           || (Number(choice) === slot ? 'I picked the answer with the lesson.' : 'I picked the answer without the lesson.');
         expect(get('challenge-verdict').textContent === wanted, 'verdict should follow vote');
         expect(get('challenge-key').textContent.startsWith(slot === 0 ? 'A had' : 'B had'), 'reveal should match real order');
+        const link = get('report-verdict');
+        const report = new URL(link.href);
+        expect(report.origin + report.pathname === 'https://github.com/koscak-labs/instinct/issues/new', 'report destination');
+        expect(report.searchParams.get('template') === 'agent-trial.yml', 'report form');
+        expect(report.searchParams.get('title') === 'Agent trial — ' + wanted, 'only the verdict in the title');
+        expect([...report.searchParams].length === 2 && !report.hash && !report.href.includes('Private'), 'private inputs stay in the tab');
+        expect(link.relList.contains('noreferrer'), 'report has no page referrer');
         get('copy-verdict').click();
         expect(copied.endsWith(wanted) && !copied.includes('Private'), 'copy only the verdict');
         get('restart-challenge').click();
+        expect(!get('report-verdict').hasAttribute('href'), 'clear the previous report link');
         expect(!get('challenge-criterion').value && !get('challenge-taught').value && !get('answer-a').textContent, 'clear prior task');
       }
     }

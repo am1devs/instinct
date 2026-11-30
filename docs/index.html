@@ -667,7 +667,8 @@
       <div id="challenge-result" hidden>
         <h3 id="challenge-verdict" tabindex="-1"></h3>
         <p id="challenge-key"></p>
-        <div class="actions"><button class="cta" id="copy-verdict">Copy just the result</button><button class="inline" id="restart-challenge">Try another task</button></div>
+        <div class="actions"><button class="cta" id="copy-verdict">Copy just the result</button><a class="inline" id="report-verdict" target="_blank" rel="noopener noreferrer">Share verdict on GitHub</a><button class="inline" id="restart-challenge">Try another task</button></div>
+        <p class="hint">You can review a public report before submitting it. Only the verdict goes into the link.</p>
         <p id="challenge-status" role="status"></p>
         <textarea id="challenge-manual" hidden readonly aria-label="Select the result to copy it"></textarea>
       </div>
@@ -1180,6 +1181,10 @@
           neither: "Neither answer met my test."
         }[pick] || (Number(pick) === taughtSlot ? "I picked the answer with the lesson." : "I picked the answer without the lesson.");
         byId("challenge-verdict").textContent = verdict;
+        const report = new URL("https://github.com/koscak-labs/instinct/issues/new");
+        report.searchParams.set("template", "agent-trial.yml");
+        report.searchParams.set("title", "Agent trial — " + verdict);
+        byId("report-verdict").href = report.href;
         byId("challenge-key").textContent = taughtSlot === 0 ? "A had the lesson. B had the request alone." : "B had the lesson. A had the request alone.";
         challengeStep("challenge-result");
         byId("challenge-verdict").focus();
@@ -1189,6 +1194,7 @@
         byId("challenge-status"), byId("challenge-manual"), "Result copied. Your request and answers stay in this tab."
       );
       byId("restart-challenge").onclick = () => {
+        byId("report-verdict").removeAttribute("href");
         byId("challenge-setup").reset();
         byId("challenge-paste").reset();
         for (const id of ["locked-check", "answer-a", "answer-b", "challenge-verdict", "challenge-key", "challenge-status"]) byId(id).textContent = "";
