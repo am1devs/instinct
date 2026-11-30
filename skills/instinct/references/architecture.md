@@ -19,7 +19,7 @@ export INSTINCT_STORE="$HOME/.local/share/instinct/bank.hxdb"
 export INSTINCT_PROJECT="my-project"
 ```
 
-Pass the same absolute store path and project to each trusted host. The project is an exact string. A friendly slug works with the CLI and MCP. The optional Claude prompt hook supplies the working directory, so use the exact project directory as the project value when using that hook. A tool-enabled host can launch `instinct mcp` over standard input/output. A host that runs subprocesses can call `instinct decide --q "..."` and read the `experiences` array. Starting with an empty bank is supported.
+Pass the same absolute store path and project to each trusted host. The project is an exact string. A friendly slug works with the CLI and MCP. To use it from Claude’s automatic prompt hook across checkouts, set the hook command in that project’s local settings to `instinct prompt --project my-project`. By default the hook uses the event’s working directory, falling back to `INSTINCT_PROJECT` when the event omits the directory. A tool-enabled host can launch `instinct mcp` over standard input/output. A host that runs subprocesses can call `instinct decide --q "..."` and read the `experiences` array. Starting with an empty bank is supported.
 
 ## What the database keeps
 

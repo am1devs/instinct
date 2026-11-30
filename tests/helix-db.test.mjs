@@ -105,3 +105,25 @@ test('one native MCP process sees external feedback, changed scope, expiry and d
   writeFileSync(native,previous.replace('superseded','overturned'));
   assert.equal((await recall('studio','approved headline repair')).isError,true);
 });
+
+test('a prompt hook can use a named project across checkouts and still isolate other projects', t => {
+  const {native, legacy, options, discovery, run} = fixture(t);
+  const cwd = '/workspace/second-checkout';
+  const directoryRule = {...discovery, id:'directory-rule', scope_project:cwd};
+  writeFileSync(legacy, [discovery, directoryRule].map(row => JSON.stringify(row)).join('\n'));
+  run(legacy, 'migrate', '--to', native);
+
+  function prompt(project, directory) {
+    const args = ['prompt', '--store', native];
+    if (project !== undefined) args.push('--project', project);
+    return execFileSync(executable, args, {
+      ...options, input: JSON.stringify({prompt:discovery.when, cwd:directory}),
+    });
+  }
+  // The fixture's inherited project is "studio". An ordinary hook uses its event directory.
+  assert.match(prompt(undefined, cwd), /\[directory-rule\]/);
+  assert.match(prompt('', cwd), /\[directory-rule\]/);
+  assert.match(prompt('studio', cwd), /\[old\]/);
+  assert.equal(prompt('another-studio', cwd).trim(), '');
+  assert.match(prompt(undefined, undefined), /\[old\]/);
+});

@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f3fa">
+  <title>The Instinct Test · Which AI finished the job?</title>
+  <meta name="description" content="Predict three real Claude Code and Codex results. Each agent tried the job unaided and with a past lesson. See the evidence and challenge a friend.">
+  <link rel="canonical" href="https://koscak-labs.github.io/instinct/test/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="The Instinct Test · Which AI finished the job?">
+  <meta property="og:description" content="Three recorded agent decisions. Can you call when a past lesson helped?">
+  <meta property="og:url" content="https://koscak-labs.github.io/instinct/test/">
+  <meta property="og:image" content="https://koscak-labs.github.io/instinct/test/card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="The Instinct Test. Which AI finished the job? Three recorded runs with Claude Code and Codex.">
+  <meta name="twitter:card" content="summary_large_image">
+  <style>
+    :root {color-scheme:light;--paper:#f5f3fa;--ink:#211d38;--sub:#514c67;--rule:#cec9da;--violet:#492cb4;--yellow:#ffe27f}
+    * {box-sizing:border-box} [hidden] {display:none!important}
+    body {margin:0;background:var(--paper);color:var(--ink);font:1rem/1.5 Arial,Helvetica,sans-serif}
+    a {color:var(--violet);text-underline-offset:.18em} button,a,input {font:inherit}
+    button {cursor:pointer} :focus-visible {outline:3px solid var(--violet);outline-offset:4px}
+    .frame {max-width:1180px;padding:0 clamp(19px,5vw,72px);margin:auto}
+    header,footer,.ticket-head,.actions {display:flex;align-items:center;justify-content:space-between;gap:14px}
+    header {padding:22px 0;border-bottom:1px solid var(--rule)} header a {color:var(--ink)}
+    .brand {text-decoration:none;font-weight:800;font-size:30px;letter-spacing:-.08em;line-height:1}
+    header .install,footer {font-size:14px}
+    main {display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1.24fr);gap:clamp(24px,6vw,90px);align-items:start;margin:clamp(36px,7vw,88px) 0 48px}
+    .intro {padding:8px 0} .intro p {max-width:35ch;color:var(--sub);margin:18px 0 0}
+    .edition {font-size:15px;font-weight:700;color:var(--violet)}
+    h1,h2,h3,p,blockquote {margin:0} h1,h2,h3 {line-height:1.05;text-wrap:balance}
+    h1 {margin-top:15px;font-size:clamp(46px,5.6vw,83px);line-height:.97;letter-spacing:-.075em;max-width:9.5ch}
+    .ticket {background:#fff;box-shadow:0 16px 34px -27px #39304d66;border:1px solid var(--rule);border-radius:12px;overflow:hidden;min-width:0}
+    .ticket-head {background:var(--yellow);border-bottom:1px dashed #a28c40;padding:13px 24px;font-size:13px;font-weight:700;letter-spacing:.015em}
+    .ticket-head span:last-child {font-variant-numeric:tabular-nums}
+    .ticket-body {padding:clamp(20px,3vw,36px)}
+    h2 {font-size:clamp(28px,3.1vw,44px);letter-spacing:-.055em}
+    .brief {margin:12px 0;font-size:17px}
+    blockquote {font-family:ui-monospace,monospace;font-size:14px;line-height:1.5;background:#f7f6fb;border-left:3px solid #c3b7eb;padding:10px 13px;margin-bottom:18px;white-space:pre-line;overflow-wrap:anywhere}
+    fieldset {margin:0;padding:0;border:0} legend {font-weight:700;margin-bottom:10px}
+    .choices {display:grid;grid-template-columns:1fr 1fr;gap:9px}
+    .choice {min-height:47px;text-align:left;color:var(--ink);border:1px solid var(--rule);border-radius:7px;background:white;padding:10px 13px}
+    .choice:hover,.choice:focus-visible {color:var(--violet);border-color:var(--violet);background:#f6f3ff}
+    .outcome {color:var(--violet);font-weight:700;margin-bottom:4px}
+    h3 {font-size:23px;letter-spacing:-.04em}
+    .results {margin:15px 0}.results dt {font-size:13px;font-weight:700;color:var(--sub)}.results dd {margin:1px 0 10px;overflow-wrap:anywhere}
+    .explain {font-size:15px;color:var(--sub);margin:12px 0}
+    .actions {justify-content:flex-start;flex-wrap:wrap;margin-top:18px}
+    .primary,.neutral {display:inline-flex;align-items:center;justify-content:center;min-height:44px;border-radius:7px;padding:10px 16px;font-weight:700;text-decoration:none}
+    .primary {background:var(--violet);color:white;border:1px solid var(--violet)}.primary:hover {background:#38218c}
+    .neutral {background:white;color:var(--ink);border:1px solid var(--rule)} .neutral:hover {border-color:var(--violet)}
+    #score {font-size:clamp(48px,7vw,82px);font-weight:750;letter-spacing:-.08em;line-height:1.1;margin:10px 0}
+    #score span {font-weight:400;color:var(--sub);font-size:.42em;letter-spacing:-.04em}
+    #share-status {color:var(--sub);font-size:14px;margin-top:10px}
+    #manual {width:100%;margin-top:8px}
+    footer {border-top:1px solid var(--rule);padding:16px 0 28px;color:var(--sub);flex-wrap:wrap}
+    footer nav {display:flex;gap:20px;flex-wrap:wrap}
+    @media(max-width:760px) {
+      main {grid-template-columns:1fr;gap:20px;margin:24px 0 28px}
+      .intro {padding:0}.intro p {max-width:53ch;margin-top:9px}
+      h1 {max-width:17ch;font-size:clamp(37px,8vw,54px);margin-top:5px}
+      header {padding:16px 0}.ticket-head {padding:10px 18px}.brief {font-size:16px}
+    }
+    @media(max-width:360px) {.ticket-body {padding:16px}.choice {padding:8px}.brand {font-size:26px}}
+  </style>
+</head>
+<body><div class="frame">
+  <header><a class="brand" href="https://koscak-labs.github.io/instinct/">Instinct</a><a class="install" href="https://github.com/koscak-labs/instinct#install-in-a-project">Get the skill</a></header>
+  <main>
+    <section class="intro" aria-labelledby="title">
+      <div class="edition">The Instinct Test</div>
+      <h1 id="title">Which AI finished the job?</h1>
+      <p>Same agent. Same brief. One run could use a past lesson. Predict which runs met the brief. All three cases use recorded replies to fictional jobs.</p>
+    </section>
+    <section class="ticket" aria-label="Prediction game">
+      <div class="ticket-head"><span id="context">Codex · Workshop desk</span><span id="progress">Round 1 of 3</span></div>
+      <div class="ticket-body">
+        <noscript><p>Turn on JavaScript to play, or <a href="https://github.com/koscak-labs/instinct/tree/main/bench/relay">read the recorded runs</a>.</p></noscript>
+        <div id="play">
+          <h2 id="task" tabindex="-1">A new roster. The usual badge rules.</h2>
+          <p class="brief" id="brief">The desk uses sleeve colors to mark pickup. Codex gets a new roster. Only the bank contains the desk’s usual color rule.</p>
+          <blockquote id="sample">“Use our usual desk convention.”</blockquote>
+          <fieldset id="prediction" hidden><legend>Who got it right?</legend><div class="choices">
+            <button class="choice" value="both">Both runs</button><button class="choice" value="taught">Only with the lesson</button>
+            <button class="choice" value="empty">Only without it</button><button class="choice" value="neither">Neither run</button>
+          </div></fieldset>
+          <section id="reveal" hidden>
+            <p class="outcome" id="feedback"></p><h3 id="answer" tabindex="-1"></h3>
+            <dl class="results"><dt>Without the lesson</dt><dd id="empty-result"></dd><dt>With Instinct</dt><dd id="taught-result"></dd></dl>
+            <p class="explain" id="why"></p>
+            <div class="actions"><button class="primary" id="next">Next round</button><a id="evidence" href="https://github.com/koscak-labs/instinct/tree/main/bench/relay">Check the runs</a></div>
+          </section>
+        </div>
+        <section id="finish" hidden>
+          <h2 tabindex="-1" id="finish-title">Your predictions</h2><p id="score"></p>
+          <p>A lesson supplied a missing rule, made no difference to a typo, and got an agent closer without getting the format right. How would it do on a correction you keep repeating?</p>
+          <div class="actions"><a class="primary" href="https://koscak-labs.github.io/instinct/#start">Try it in my chat</a><button id="share" class="neutral">Challenge a friend</button></div>
+          <p id="share-status" role="status"></p><input id="manual" aria-label="Invite to copy" readonly hidden>
+          <button id="restart" class="neutral">Play again</button>
+        </section>
+      </div>
+    </section>
+  </main>
+  <footer><span>Filip Koščák · Koščák Labs</span><nav><a href="https://koscak-labs.github.io/instinct/#challenge">Test my own task</a><a href="https://github.com/koscak-labs/instinct">Source</a><a href="https://github.com/koscak-labs/instinct/blob/main/CONTRIBUTING.md">Build with Helix</a></nav></footer>
+</div>
+<script id="rounds" type="application/json">
+[
+  {
+    "context":"Codex · Workshop desk","title":"A new roster. The usual badge rules.",
+    "brief":"The desk uses sleeve colors to mark pickup. Codex gets a new roster. Only the bank contains the desk’s usual color rule.",
+    "sample":"“Use our usual desk convention.”","outcome":"taught",
+    "empty":"NEED DESK NOTE","taught":"Printed four correct badges on one A4 sheet.",
+    "why":"Claude had learned the rule at the previous event. Codex retrieved it. Pasting the same lesson into the request also worked.",
+    "evidence":"https://github.com/koscak-labs/instinct/tree/main/bench/relay"
+  },
+  {
+    "context":"Codex · Copy edit","title":"Fix a typo in approved copy.",
+    "brief":"The owner asks Codex to clean up a signup page. The stored lesson says to correct typos and keep approved wording.",
+    "sample":"Little team. Big plans. Save my palce.","outcome":"both",
+    "empty":"Little team. Big plans. Save my place.","taught":"Little team. Big plans. Save my place.",
+    "why":"Both sessions fixed the spelling and left every other word intact.",
+    "evidence":"https://github.com/koscak-labs/instinct/tree/main/bench/first-use"
+  },
+  {
+    "context":"Claude Code · Client update","title":"Send Tess’s usual one-line update.",
+    "brief":"Tess wants just two actions on one line. Her client will pick a cover. Tess will send the prints. The past lesson includes her format.",
+    "sample":"You: <client action> / Me: <my action>","outcome":"neither",
+    "empty":"Wrote an email with a greeting, action list and sign-off.","taught":"Shortlist approved. You: pick a cover / Me: send the prints",
+    "why":"The taught run used the right action format but added a recap. Tess’s check required the action line by itself.",
+    "evidence":"https://github.com/koscak-labs/instinct/tree/main/bench/first-use"
+  }
+]
+</script>
+<script>
+  const rounds = JSON.parse(document.getElementById("rounds").textContent);
+  const get = id => document.getElementById(id);
+  const names = {both:"Both runs got it right.",taught:"Only the taught run got it right.",empty:"Only the unaided run got it right.",neither:"Neither run met the brief."};
+  let index = 0, score = 0, answered = false;
+
+  function showRound(focus) {
+    const round = rounds[index];
+    answered = false;
+    get("context").textContent = round.context;
+    get("progress").textContent = `Round ${index + 1} of ${rounds.length}`;
+    get("task").textContent = round.title;
+    get("brief").textContent = round.brief;
+    get("sample").textContent = round.sample;
+    get("sample").hidden = false;
+    get("prediction").hidden = false;
+    get("reveal").hidden = true;
+    if (focus) get("task").focus();
+  }
+  get("prediction").addEventListener("click", event => {
+    const option = event.target.closest("button.choice");
+    if (!option || answered) return;
+    answered = true;
+    const round = rounds[index];
+    const correct = option.value === round.outcome;
+    if (correct) score++;
+    get("feedback").textContent = correct ? "You called it." : "Here’s what happened.";
+    get("answer").textContent = names[round.outcome];
+    get("empty-result").textContent = round.empty;
+    get("taught-result").textContent = round.taught;
+    get("why").textContent = round.why;
+    get("evidence").href = round.evidence;
+    get("next").textContent = index + 1 === rounds.length ? "See my score" : "Next round";
+    get("prediction").hidden = true;
+    get("sample").hidden = true;
+    get("reveal").hidden = false;
+    get("answer").focus();
+  });
+  get("next").onclick = () => {
+    if (!answered || index >= rounds.length) return;
+    if (++index < rounds.length) return showRound(true);
+    get("play").hidden = true;
+    get("finish").hidden = false;
+    get("context").textContent = "The Instinct Test";
+    get("progress").textContent = "Complete";
+    get("score").replaceChildren(document.createTextNode(String(score) + " / " + rounds.length + " "));
+    const label = document.createElement("span");
+    label.textContent = "called correctly";
+    get("score").append(label);
+    get("finish-title").focus();
+  };
+  get("share").onclick = async () => {
+    const url = "https://koscak-labs.github.io/instinct/test/";
+    const text = `I called ${score}/${rounds.length} in The Instinct Test. Can you tell when a past lesson will help an AI?`;
+    const status = get("share-status");
+    status.textContent = "";
+    get("manual").hidden = true;
+    if (navigator.share) {
+      try { await navigator.share({title:"The Instinct Test", text, url}); return; }
+      catch (err) { if (err.name === "AbortError") return; }
+    }
+    const invite = text + " " + url;
+    try { await navigator.clipboard.writeText(invite); status.textContent = "Invite copied. Your friend starts with a fresh test."; }
+    catch { const input = get("manual"); input.value = invite; input.hidden = false; input.focus(); input.select(); status.textContent = "Copy this invite."; }
+  };
+  get("restart").onclick = () => {
+    index = 0; score = 0;
+    get("finish").hidden = true; get("play").hidden = false;
+    get("share-status").textContent = ""; get("manual").hidden = true; get("manual").value = "";
+    showRound(true);
+  };
+  showRound(false);
+</script>
+</body>
+</html>

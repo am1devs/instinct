@@ -1,0 +1,30 @@
+name: Share an agent trial
+description: Share what happened when you tried the same task with and without a lesson.
+title: "Agent trial"
+body:
+  - type: markdown
+    attributes:
+      value: "This report will be public when you submit it. The demo fills the title with your verdict. If you came here directly, add your verdict to the title. Leave private prompts, answers, and client details out of the report."
+  - type: dropdown
+    id: setup
+    attributes:
+      label: How did the second chat get the lesson?
+      options:
+        - The agent retrieved it from an Instinct bank
+        - I used the Instinct skill or teaching prompt in chat
+        - I pasted a lesson directly into the request
+        - I am unsure
+    validations:
+      required: true
+  - type: input
+    id: agent
+    attributes:
+      label: Which assistant or agent did you try?
+      placeholder: e.g. Claude Code
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: What did you check?
+      description: Describe the outcome in general terms if you want to add context.

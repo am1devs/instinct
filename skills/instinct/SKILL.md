@@ -4,7 +4,7 @@ description: Learn a reusable method from an observed success, correction, or fa
 license: Apache-2.0
 metadata:
   author: Filip Koščák
-  version: "0.1.0"
+  version: "0.1.1"
 ---
 
 # Instinct

@@ -2,7 +2,9 @@
 
 **Teach an agent a method once. See whether another agent uses it when the same decision comes up.** Instinct stores the cue, the move, the evidence and the reason to change course in Helix DB.
 
-[Try the live demo](https://koscak-labs.github.io/instinct/) · [Download the skill](https://github.com/koscak-labs/instinct/releases/latest/download/instinct-skill.zip) · [Write your first Helix DB program](CONTRIBUTING.md)
+[![Play The Instinct Test. Which AI finished the job?](docs/test/card.png)](https://koscak-labs.github.io/instinct/test/)
+
+[Play the three-round test](https://koscak-labs.github.io/instinct/test/) · [Watch the 18-second handoff](https://koscak-labs.github.io/instinct/test/agent-handoff.mp4) · [Try your own task](https://koscak-labs.github.io/instinct/#challenge) · [Download the skill](https://github.com/koscak-labs/instinct/releases/latest/download/instinct-skill.zip) · [Write your first Helix DB program](CONTRIBUTING.md)
 
 **Why do I have to explain this again?** Tess spent one chat getting a client update right. A long recap left the client wondering what to do. One line worked: “You: choose a photo / Me: finish the poster.” When she asks a different assistant for her next update, Instinct can give it the method behind that correction. Today’s actions can be entirely different.
 
@@ -99,13 +101,15 @@ claude mcp add --transport stdio --scope local instinct --env "INSTINCT_STORE=$I
 codex mcp add instinct --env "INSTINCT_STORE=$INSTINCT_STORE" -- instinct mcp
 ```
 
-Four tools expose banking, recall, feedback and promoted instincts. Set `project` to the current project path when saving or recalling project-specific material. An unscoped method is eligible across projects in that store. Scope filters support relevance inside a trusted user's bank. Give mutually untrusted clients different files and OS permissions.
+Four tools expose banking, recall, feedback and promoted instincts. Use the same `project` value when banking and recalling a project-specific method. A project name works across checkouts. An unscoped method is eligible across projects in that store. Scope filters support relevance inside a trusted user's bank. Give mutually untrusted clients different files and OS permissions.
 
 **Optional automatic retrieval in Claude Code.** Merge this hook into your local settings and launch Claude with the store variable exported. The hook reads the prompt and working directory from stdin, looks up one relevant method, and writes it to stdout for the session. A skill-driven lookup can also describe the situation in more general language when surface vocabulary changes.
 
 ```json
 {"hooks":{"UserPromptSubmit":[{"hooks":[{"type":"command","command":"instinct prompt"}]}]}}
 ```
+
+If two agents work in different folders for the same project, bank the method under a shared name such as `lantern-studio`. Set the hook command in that project’s local settings to `instinct prompt --project lantern-studio`. A plain `instinct prompt` continues to use the event’s working directory.
 
 ## How confidence changes
 

@@ -14,7 +14,7 @@ jobs:
           result=$(cargo run --quiet --locked --offline --example helix-db -- examples/first-db.hlx)
           test "$result" = 'Keep the approved headline | ok=1 corrupt=0 corrupt_keys=[]'
       - run: node --test tests/preview.test.mjs
-      - run: node --test tests/challenge-browser.mjs
+      - run: node --test tests/challenge-browser.mjs tests/instinct-test.mjs
       - run: python3 bench/relay/verify.py
       - name: Build standalone Linux executable
         env:
@@ -34,11 +34,13 @@ jobs:
           diff -r dist/skill-package/instinct "$RUNNER_TEMP/skill-install/instinct"
           cp target/x86_64-unknown-linux-gnu/release/instinct dist/instinct/
           cp docs/index.html dist/try-instinct.html
+          cp docs/test/index.html dist/instinct-test.html
+          cp docs/test/agent-handoff.mp4 dist/agent-handoff.mp4
           cp -r docs src runtime tools examples skills tests Cargo.toml Cargo.lock README.md RELEASE.md CONTRIBUTING.md LICENSE NOTICE dist/instinct/
           cp -r bench/. dist/instinct/bench/
           dist/instinct/instinct demo
           (cd dist && tar czf instinct-linux-x86_64.tar.gz instinct)
-          (cd dist && sha256sum instinct-skill.zip instinct-linux-x86_64.tar.gz try-instinct.html > SHA256SUMS)
+          (cd dist && sha256sum instinct-skill.zip instinct-linux-x86_64.tar.gz try-instinct.html instinct-test.html agent-handoff.mp4 > SHA256SUMS)
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: instinct-linux-x86_64
@@ -46,4 +48,6 @@ jobs:
             dist/instinct-skill.zip
             dist/instinct-linux-x86_64.tar.gz
             dist/try-instinct.html
+            dist/instinct-test.html
+            dist/agent-handoff.mp4
             dist/SHA256SUMS
