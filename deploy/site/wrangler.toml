@@ -5,5 +5,7 @@ workers_dev = false
 preview_urls = false
 routes = [
   { pattern = "koscak.ai/instinct", zone_name = "koscak.ai" },
-  { pattern = "koscak.ai/instinct/*", zone_name = "koscak.ai" }
+  { pattern = "koscak.ai/instinct/*", zone_name = "koscak.ai" },
+  { pattern = "www.koscak.ai/instinct", zone_name = "koscak.ai" },
+  { pattern = "www.koscak.ai/instinct/*", zone_name = "koscak.ai" }
 ]
