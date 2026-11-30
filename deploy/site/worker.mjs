@@ -2,8 +2,9 @@
 export default {
   async fetch(request) {
     const url = new URL(request.url);
-    if (url.pathname === '/instinct') {
-      url.pathname += '/';
+    if (url.hostname === 'www.koscak.ai' || url.pathname === '/instinct') {
+      url.hostname = 'koscak.ai';
+      if (url.pathname === '/instinct') url.pathname += '/';
       return Response.redirect(url, 308);
     }
     if (!url.pathname.startsWith('/instinct/')) return new Response(null, { status: 404 });
@@ -20,6 +21,9 @@ export default {
     const response = await fetch(upstream, { method: request.method, headers, redirect: 'manual' });
     const outgoing = new Headers(response.headers);
     outgoing.delete('set-cookie');
+    if (outgoing.get('content-type')?.includes('text/html')) {
+      outgoing.set('cache-control', 'public, max-age=0, must-revalidate');
+    }
     const location = outgoing.get('location');
     if (location) {
       const target = new URL(location, upstream);
