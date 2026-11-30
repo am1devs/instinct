@@ -1839,7 +1839,7 @@ fn mcp(path: &PathBuf) -> Result<(), String> {
 
 // ---------------------------------------------------------------- main
 
-const USAGE: &str = "usage: migrate --store OLD.jsonl --to NEW.hxdb | export --store BANK | demo [SITUATION] | bank --title T --when W --found F --how H --evidence E [--tags a,b] [--project P] [--persona P] [--applicability-harness H] [--applicability-version V] | decide --q SITUATION | recall --q Q [--k 5] | hit|miss ID [--note N] [--outcome-id K] | instincts [--min-hits 2] | stats | reembed [--when] | retract hit|miss ID | review ID --state quarantined --reason WHY --source-ref REF | unsupersede ID | prompt | mcp";
+const USAGE: &str = "usage: migrate --store OLD.jsonl --to NEW.hxdb | export --store BANK | demo [SITUATION] | bank --title T --when W --found F --how H --evidence E [--tags a,b] [--project P] [--persona P] [--applicability-harness H] [--applicability-version V] | decide --q SITUATION | recall --q Q [--k 5] | hit|miss ID [--note N] [--outcome-id K] | instincts [--min-hits 2] | stats | reembed [--when] | retract hit|miss ID | review ID --state quarantined --reason WHY --source-ref REF | unsupersede ID | prompt [--project PROJECT] | mcp";
 
 fn run(argv: &[String]) -> Result<(), String> {
     let cmd = argv.first().map(String::as_str).unwrap_or("");
@@ -1919,10 +1919,8 @@ fn run(argv: &[String]) -> Result<(), String> {
                 .map_err(|e| e.to_string())?;
             let event = parse_json(&input)?;
             let query = event.get("prompt").and_then(Json::as_str).unwrap_or("");
-            let mut scope = eligibility::env_scope();
-            if let Some(cwd) = event.get("cwd").and_then(Json::as_str) {
-                scope.project = cwd.to_owned();
-            }
+            let cwd = event.get("cwd").and_then(Json::as_str);
+            let scope = eligibility::prompt_scope(a.opt("project"), cwd);
             op_recall_scoped(&path, query, 1, &scope)?
         }
         "recall" => op_recall(&path, &a.text("q", &mut stdin_used)?, a.num("k", 5))?,
