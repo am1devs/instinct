@@ -1,5 +1,10 @@
 # Instinct 0.1.1
 
+## 0.1.2
+
+The lesson studio, replay and three-round test now share the Koščák Labs visual system with the portfolio. The portable HTML downloads include their fonts, mark and styles. The new captioned clip still uses the recorded badge sheets. Agent behavior and the Helix DB file format are compatible with 0.1.1.
+
+
 [Play The Instinct Test](https://koscak-labs.github.io/instinct/test/). Predict which runs finished three jobs, inspect the evidence, and send a spoiler-free invite. The downloadable `instinct-test.html` plays offline. The captioned [18-second video](https://koscak-labs.github.io/instinct/test/agent-handoff.mp4) shows the actual workshop sheets. After a comparison on your own task, you can choose to report your verdict and how the agent received its lesson.
 
 The prompt hook now honors an explicit project name across checkouts. For example, use `instinct prompt --project lantern-studio` if another agent banked its method under that name. The default hook still uses the event directory.

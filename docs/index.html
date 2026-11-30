@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Instinct — portable judgment for AI agents | Koščák Labs</title>
   <meta name="description" content="Turn a correction or a successful attempt into a lesson your next AI agent can use. Make a portable lesson, compare real Claude and Codex runs, or connect agents through Helix DB.">
-  <meta name="theme-color" content="#0b101e">
+  <meta name="theme-color" content="#090b08">
   <link rel="canonical" href="https://koscak.ai/instinct/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Instinct — give your AI a better first move">
@@ -14,36 +14,33 @@
   <meta property="og:image" content="https://koscak.ai/instinct/assets/share.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Instinct by Koščák Labs. Give your AI a better first move.">
+  <meta property="og:image:alt" content="Instinct by Koščák Labs. Give your AI a better instinct.">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="./assets/site.css">
   <script src="./assets/studio.js" defer></script>
-</head>
-<body>
+<link rel="icon" href="./assets/family/mark.webp"><link rel="stylesheet" href="./assets/family/system.css"></head>
+<body class="lab-body">
   <a class="skip" href="#main">Skip to content</a>
-  <div class="opening">
-    <header class="site-head shell">
-      <a class="brand" href="./" aria-label="Instinct home"><i class="iris" aria-hidden="true"></i>Instinct</a>
-      <nav aria-label="Main navigation"><a href="#studio">Lesson studio</a><a class="architecture-nav" href="#architecture">Architecture</a><a href="https://github.com/koscak-labs/instinct">GitHub <span aria-hidden="true">↗</span></a></nav>
-    </header>
+  <div class="opening lab-black">
+    <header class="lab-head"><div class="lab-frame lab-bar"><div class="lab-breadcrumb"><a class="lab-wordmark" href="https://koscak.ai/" aria-label="Koščák Labs home"><img src="./assets/family/mark.webp" width="32" height="32" alt="">koscak.ai</a><a href="./" class="lab-product">Instinct</a></div><nav class="lab-nav" aria-label="Main navigation"><a class="wide-nav" href="https://koscak.ai/#work">Work</a><a href="./#studio">Studio</a><a class="wide-nav" href="./#architecture">Architecture</a><a class="lab-nav-action" href="https://github.com/koscak-labs/instinct">GitHub</a></nav></div></header>
   </div>
   <main id="main">
-    <div class="opening">
-      <section class="hero shell" aria-labelledby="title">
+    <div class="opening lab-black">
+      <section class="hero lab-frame" aria-labelledby="title">
         <div class="hero-copy">
-          <p class="byline">Filip Koščák <span>/</span> Koščák Labs</p>
-          <h1 id="title">Give your AI a better first move.</h1>
+          <p class="lab-kicker">Agent systems / Filip Koščák</p>
+          <h1 id="title" class="lab-display">Give your AI a<br><span class="lab-spectrum">better instinct.</span></h1>
           <p class="lead">When your agent figures something out, let the next one start there. Instinct carries what worked, why it worked, and when to try something else.</p>
-          <div class="actions"><a class="primary" href="#studio">Make a lesson</a><a class="text-link" href="./test/">Play the Instinct Test <span aria-hidden="true">↗</span></a></div>
+          <div class="lab-pair"><a class="lab-btn" href="#studio">Make a lesson</a><a class="lab-link" href="./test/">Play the Instinct Test <span aria-hidden="true">↗</span></a></div>
         </div>
-        <picture class="optic" aria-hidden="true"><source media="(max-width: 640px)" srcset="./assets/optic-small.webp"><img src="./assets/optic.webp" width="1152" height="768" alt="" fetchpriority="high"></picture>
+        <picture class="optic" aria-hidden="true"><source media="(max-width: 640px)" srcset="./assets/experience-small.webp"><img src="./assets/experience-art.webp" width="1152" height="768" alt="" fetchpriority="high"></picture>
       </section>
     </div>
-  <div class="shell">
+  <div class="lab-frame">
     <section class="studio section" id="studio" aria-labelledby="studio-title">
       <div class="section-intro">
-        <p class="kicker">Lesson studio</p>
-        <h2 id="studio-title">What worked last time?</h2>
+        <p class="lab-kicker">Lesson studio</p>
+        <h2 id="studio-title" class="lab-title">What worked last time?</h2>
         <p>Turn one observation into a note you can give any AI. Start with something you actually saw.</p>
         <label for="starter">Start from</label>
         <select id="starter">
@@ -65,36 +62,36 @@
           <textarea id="outcome" rows="2" required placeholder="What happened when you tried it?"></textarea>
           <label for="boundary">When should it change course? <span>Optional</span></label>
           <textarea id="boundary" rows="1" placeholder="If I ask for a rewrite, the scope is wider."></textarea>
-          <button class="primary" type="submit">Make my lesson</button>
+          <button class="lab-btn" type="submit">Make my lesson</button>
         </form>
         <section id="ready" hidden aria-labelledby="ready-title">
           <h3 id="ready-title" tabindex="-1">Your lesson is ready.</h3>
           <p>Paste it before a new request in the chat or agent you use.</p>
           <pre id="note"></pre>
-          <div class="actions"><button id="copy" class="primary" type="button">Copy lesson</button><button id="download" class="secondary" type="button">Download .md</button><button id="edit" class="plain" type="button">Edit lesson</button></div>
+          <div class="lab-pair"><button id="copy" class="lab-btn" type="button">Copy lesson</button><button id="download" class="secondary" type="button">Download .md</button><button id="edit" class="plain" type="button">Edit lesson</button></div>
           <p id="status" role="status"></p>
-          <a class="ink-link" href="./replay/#challenge">Compare two answers with the labels hidden</a>
+          <a class="lab-link" href="./replay/#challenge">Compare two answers with the labels hidden</a>
         </section>
       </div>
     </section>
     <section class="evidence section" id="evidence" aria-labelledby="evidence-title">
       <div class="section-intro">
-        <p class="kicker">The agent handoff</p><h2 id="evidence-title">Same desk.<br>Different agent.</h2>
+        <p class="lab-kicker">The agent handoff</p><h2 id="evidence-title" class="lab-title">Same desk.<br>Different agent.</h2>
         <p>Claude learned a workshop’s badge rules. Fresh Codex got a new roster. With the lesson it printed all four badges correctly. With an empty bank it asked for the desk note. A pasted copy of the lesson worked too.</p>
-        <a class="ink-link" href="./replay/#proof">Inspect the actual print sheets <span aria-hidden="true">↗</span></a>
+        <a class="lab-link" href="./replay/#proof">Inspect the actual print sheets <span aria-hidden="true">↗</span></a>
       </div>
       <div class="film"><video controls playsinline preload="none" poster="./assets/film.webp" aria-label="18-second captioned film of the badge handoff"><source src="./test/agent-handoff.mp4" type="video/mp4"></video></div>
     </section>
   </div>
-  <div class="underlay">
-    <section class="architecture shell section" id="architecture" aria-labelledby="architecture-title">
-      <div class="arch-head"><div><p class="kicker">Inside Instinct</p><h2 id="architecture-title">How an agent earns an instinct.</h2></div><p>A chat can use the note you bring it. Agents connected to the same private Helix DB can look up relevant methods and record what happened next.</p></div>
+  <div class="underlay lab-black">
+    <section class="architecture lab-frame section" id="architecture" aria-labelledby="architecture-title">
+      <div class="arch-head"><div><p class="lab-kicker">Inside Instinct</p><h2 id="architecture-title" class="lab-title">How an agent earns an instinct.</h2></div><p>A chat can use the note you bring it. Agents connected to the same private Helix DB can look up relevant methods and record what happened next.</p></div>
       <ol class="cycle"><li><h3>Bank the experience</h3><p>Record the situation, the move, the observed result, and the condition that would change the decision.</p></li><li><h3>Recall at a decision</h3><p>The skill asks for relevant experience through the CLI or MCP. The agent checks the fit and chooses its first move.</p></li><li><h3>Revise with evidence</h3><p>A hit or miss updates the method’s history. Repeated wins can promote it. A bad method can be retired.</p></li></ol>
       <div class="install"><div><h3>Install the agent skill</h3><p>Run in your project, choose your agent, then start a fresh session.</p></div><code>npx skills add koscak-labs/instinct --skill instinct</code></div>
-      <div class="arch-links"><a class="text-link" href="https://github.com/koscak-labs/instinct/blob/main/skills/instinct/references/architecture.md">Connect a shared bank</a><a class="text-link" href="https://github.com/koscak-labs/instinct/blob/main/CONTRIBUTING.md">Build your first Helix DB example <span aria-hidden="true">↗</span></a></div>
+      <div class="arch-links"><a class="lab-link" href="https://github.com/koscak-labs/instinct/blob/main/skills/instinct/references/architecture.md">Connect a shared bank</a><a class="lab-link" href="https://github.com/koscak-labs/instinct/blob/main/CONTRIBUTING.md">Build your first Helix DB example <span aria-hidden="true">↗</span></a></div>
     </section>
   </div>
   </main>
-  <footer class="shell"><a class="brand" href="./"><i class="iris" aria-hidden="true"></i>Instinct</a><a href="https://github.com/koscak-labs/instinct/releases/latest">Open-source release</a><a href="https://koscak.ai/">Koščák Labs</a></footer>
+  <footer class="lab-foot"><div class="lab-frame lab-bar"><a class="lab-wordmark" href="https://koscak.ai/"><img src="./assets/family/mark.webp" alt="" width="32" height="32">koscak.ai</a><nav aria-label="Footer"><a href="https://koscak.ai/#work">Portfolio</a><a href="https://github.com/koscak-labs/instinct/releases/latest">Open-source release</a></nav></div></footer>
 </body>
 </html>
