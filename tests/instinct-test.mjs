@@ -60,7 +60,7 @@ async function exercise() {
       }
       check(!get('finish').hidden && get('score').textContent.startsWith(score+' / 3'), 'final score');
       get('share').click(); await Promise.resolve();
-      const url = 'https://koscak-labs.github.io/instinct/test/';
+      const url = 'https://koscak.ai/instinct/test/';
       check(invitation.includes(score+'/3') && invitation.endsWith(url), 'clipboard invite');
       check(!invitation.includes('badge') && !invitation.includes('typo'), 'spoiler-free');
       Object.defineProperty(navigator,'share',{configurable:true,value:async data=>{invitation=data;}});

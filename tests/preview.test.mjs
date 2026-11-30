@@ -8,7 +8,7 @@ function read(path) {
 }
 
 test('offline preview shows the measured replies and note requests', () => {
-  const html = read('../docs/index.html');
+  const html = read('../docs/replay/index.html');
   const script = html.match(/<script id="replay-data" type="application\/json">([\s\S]*?)<\/script>/);
   assert.ok(script, 'missing offline replay data');
   const replay = JSON.parse(script[1]);
@@ -33,7 +33,7 @@ test('offline preview shows the measured replies and note requests', () => {
 });
 
 test('offline print downloads match the verified PDFs', () => {
-  const html = read('../docs/index.html');
+  const html = read('../docs/replay/index.html');
   const script = html.match(/<script id="print-data" type="application\/json">([\s\S]*?)<\/script>/);
   assert.ok(script, 'missing embedded sheets');
   const files = JSON.parse(script[1]);

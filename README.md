@@ -2,9 +2,11 @@
 
 **Teach an agent a method once. See whether another agent uses it when the same decision comes up.** Instinct stores the cue, the move, the evidence and the reason to change course in Helix DB.
 
-[![Play The Instinct Test. Which AI finished the job?](docs/test/card.png)](https://koscak-labs.github.io/instinct/test/)
+[![Instinct by Koščák Labs. Give your AI a better first move.](docs/assets/share.jpg)](https://koscak.ai/instinct/)
 
-[Play the three-round test](https://koscak-labs.github.io/instinct/test/) · [Watch the 18-second handoff](https://koscak-labs.github.io/instinct/test/agent-handoff.mp4) · [Try your own task](https://koscak-labs.github.io/instinct/#challenge) · [Download the skill](https://github.com/koscak-labs/instinct/releases/latest/download/instinct-skill.zip) · [Write your first Helix DB program](CONTRIBUTING.md)
+[Make a lesson for your next agent](https://koscak.ai/instinct/#studio) · [Play the three-round test](https://koscak.ai/instinct/test/) · [Inspect the actual print sheets](https://koscak.ai/instinct/replay/#proof) · [Download the skill](https://github.com/koscak-labs/instinct/releases/latest/download/instinct-skill.zip) · [Build with Helix DB](CONTRIBUTING.md)
+
+In the lesson studio, enter a decision, the first move worth repeating, and what you observed. Copy the result into a fresh chat or download it as Markdown. The studio runs in your browser. Connected agents can use the same skill with a private Helix DB bank.
 
 **Why do I have to explain this again?** Tess spent one chat getting a client update right. A long recap left the client wondering what to do. One line worked: “You: choose a photo / Me: finish the poster.” When she asks a different assistant for her next update, Instinct can give it the method behind that correction. Today’s actions can be entirely different.
 

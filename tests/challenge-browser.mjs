@@ -59,7 +59,7 @@ function exerciseChallenge() {
 test('the offline challenge hides labels, scores every vote and copies only the verdict', () => {
   const dir = mkdtempSync(join(tmpdir(), 'instinct-browser-'));
   try {
-    const html = readFileSync(new URL('../docs/index.html', import.meta.url), 'utf8');
+    const html = readFileSync(new URL('../docs/replay/index.html', import.meta.url), 'utf8');
     const fixture = join(dir, 'test.html');
     writeFileSync(fixture, html.replace('</body>', '<script>(' + exerciseChallenge.toString() + ')()</script></body>'));
     const output = execFileSync(process.env.CHROMIUM || 'google-chrome', [
