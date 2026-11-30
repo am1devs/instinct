@@ -236,3 +236,17 @@ pub fn promoted(hits: u32, misses: u32, min_hits: u32) -> bool {
     hits >= min_hits && strength(hits, misses) >= 0.6
     // hlx:78
 }
+// hlx:81
+pub fn prompt_scope(explicit_project: Option<&str>, cwd: Option<&str>) -> Scope {
+    // hlx:82
+    let mut scope = env_scope();
+    // hlx:83
+    if let Some(project) = explicit_project.filter(|name| !name.is_empty()).or(cwd) {
+        // hlx:84
+        scope.project = project.to_owned();
+        // hlx:85
+    }
+    // hlx:86
+    scope
+    // hlx:87
+}

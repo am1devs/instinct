@@ -99,13 +99,15 @@ claude mcp add --transport stdio --scope local instinct --env "INSTINCT_STORE=$I
 codex mcp add instinct --env "INSTINCT_STORE=$INSTINCT_STORE" -- instinct mcp
 ```
 
-Four tools expose banking, recall, feedback and promoted instincts. Set `project` to the current project path when saving or recalling project-specific material. An unscoped method is eligible across projects in that store. Scope filters support relevance inside a trusted user's bank. Give mutually untrusted clients different files and OS permissions.
+Four tools expose banking, recall, feedback and promoted instincts. Use the same `project` value when banking and recalling a project-specific method. A project name works across checkouts. An unscoped method is eligible across projects in that store. Scope filters support relevance inside a trusted user's bank. Give mutually untrusted clients different files and OS permissions.
 
 **Optional automatic retrieval in Claude Code.** Merge this hook into your local settings and launch Claude with the store variable exported. The hook reads the prompt and working directory from stdin, looks up one relevant method, and writes it to stdout for the session. A skill-driven lookup can also describe the situation in more general language when surface vocabulary changes.
 
 ```json
 {"hooks":{"UserPromptSubmit":[{"hooks":[{"type":"command","command":"instinct prompt"}]}]}}
 ```
+
+If two agents work in different folders for the same project, bank the method under a shared name such as `lantern-studio`. Set the hook command in that project’s local settings to `instinct prompt --project lantern-studio`. A plain `instinct prompt` continues to use the event’s working directory.
 
 ## How confidence changes
 

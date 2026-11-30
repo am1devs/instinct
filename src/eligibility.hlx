@@ -76,3 +76,12 @@ TTT # end
 AAA # pub fn promoted(hits: u32, misses: u32, min_hits: u32) -> bool
 TAC # hits >= min_hits && strength(hits, misses) >= 0.6
 TTT # end
+
+# A named project is opt-in for hooks. Without it, keep existing directory-scoped hooks.
+AAA # pub fn prompt_scope(explicit_project: Option<&str>, cwd: Option<&str>) -> Scope
+AAC # let mut scope = env_scope()
+CAA # if let Some(project) = explicit_project.filter(|name| !name.is_empty()).or(cwd)
+AAC # scope.project = project.to_owned()
+TTT # end
+TAC # scope
+TTT # end
